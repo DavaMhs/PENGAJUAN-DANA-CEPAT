@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dana Cepat — Pengajuan Pinjaman Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">DC</div>
+        <span>Dana Cepat</span>
+      </div>
+      <div class="badge-status">
+        <span class="dot"></span>
+        Asisten Pengajuan Online
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Kolom Kiri: Informasi & Simulasi -->
+    <section class="info-card">
+      <h1>Ajukan Pinjaman Dana dalam Hitungan Menit</h1>
+      <p class="subtitle">Cukup berinteraksi dengan asisten layanan kami di samping untuk memproses pengajuan tanpa formulir panjang.</p>
+
+      <div class="steps-box">
+        <h3>Data yang Perlu Disiapkan</h3>
+        <ul class="steps-list">
+          <li><span>1</span> Nama Lengkap sesuai KTP</li>
+          <li><span>2</span> Nomor Induk Kependudukan (NIK 16 digit)</li>
+          <li><span>3</span> Nominal Jumlah Pinjaman</li>
+          <li><span>4</span> Pilihan Tenor (Durasi Cicilan)</li>
+        </ul>
+      </div>
+
+      <div class="simulator">
+        <h3>Simulasi Estimasi Cicilan</h3>
+        <div class="sim-group">
+          <div class="sim-label">
+            <span>Jumlah Pinjaman</span>
+            <span id="labelNominal">Rp 5.000.000</span>
+          </div>
+          <input type="range" id="rangeNominal" min="1000000" max="50000000" step="500000" value="5000000">
+        </div>
+
+        <div class="sim-group">
+          <div class="sim-label">
+            <span>Tenor Cicilan</span>
+            <span id="labelTenor">12 Bulan</span>
+          </div>
+          <input type="range" id="rangeTenor" min="3" max="36" step="3" value="12">
+        </div>
+
+        <div class="sim-result">
+          <small>Estimasi Cicilan / Bulan<br>(Bunga flat 1.5%/bln)</small>
+          <strong id="hasilCicilan">Rp 491.667</strong>
+        </div>
+
+        <button type="button" class="btn-apply-sim" id="btnGunakanSimulasi">
+          Gunakan Nominal Ini di Chat &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Kolom Kanan: Live Chat Terintegrasi n8n -->
+    <section class="chat-card">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <h2>Customer Service Dana Cepat</h2>
+          <p>Terhubung langsung ke sistem verifikasi</p>
+        </div>
+        <button type="button" class="btn-reset" id="btnResetSession" title="Mulai pengajuan baru">
+          Sesi Baru
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg ai">Halo! Selamat datang di layanan pengajuan pinjaman Dana Cepat. Saya siap membantu memproses pengajuan Anda.
+
+Untuk memulai, silakan sebutkan Nama Lengkap Anda sesuai KTP, atau langsung sampaikan nominal pinjaman yang dibutuhkan.</div>
+        <div class="typing" id="typingIndicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="chip" data-text="Saya ingin mengajukan pinjaman dana">Ajukan Pinjaman</button>
+        <button type="button" class="chip" data-text="Berapa syarat pengajuan pinjaman?">Cek Syarat</button>
+        <button type="button" class="chip" data-text="Pilihan tenor berapa bulan saja?">Pilihan Tenor</button>
+      </div>
+
+      <form class="chat-input-area" id="chatForm">
+        <input 
+          type="text" 
+          id="chatInput" 
+          placeholder="Ketik pesan atau data Anda di sini..." 
+          autocomplete="off" 
+          required
+        >
+        <button type="submit" id="btnSend">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
